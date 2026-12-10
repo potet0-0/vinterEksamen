@@ -16,7 +16,6 @@
     
     <h1>Meny</h1>
     
-    <!-- NEW: Container for the grid -->
     <div class="pizza-container">
         {% for pizza in pizzaliste %}
         <div class="pizzaImg">
@@ -29,6 +28,10 @@
             <h2>{{ pizza.navn }}</h2>
             <p>{{ pizza.beskrivelse }}</p>
             <strong>{{ pizza.pris }} kr</strong>
+            <div class="button-group">
+                <button class="add-btn" onclick="addToCart(...)">Legg til</button>
+                <button class="remove-btn" onclick="removeFromCart(...)">Fjern</button>
+            </div>
         </div>
         {% endfor %}
     </div>

@@ -89,3 +89,48 @@ h1 {
     font-size: 18px;
     color: var(--text-color);
 }
+
+/* Container to put the buttons side-by-side */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Base styles for both buttons */
+.button-group button {
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* The Add Button (Takes up more space) */
+.add-btn {
+    flex: 2; /* Takes 2 parts of the space */
+    background-color: var(--accent);
+    color: white;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    background-color: var(--header-bg);
+}
+
+.remove-btn {
+    flex: 1; 
+    background-color: var(--text-color);
+    color: white;
+}
+
+.remove-btn:hover {
+    transform: scale(1.05);
+    background-color: #6a7686; 
+}
+
+.button-group button:active {
+    transform: scale(0.95);
+}
