@@ -1,0 +1,91 @@
+:root {
+    --bg-color: #F7FFF6;       
+    --card-bg: #BCEBCB;        
+    --accent: #87D68D;         
+    --header-bg: #93B48B;      
+    --text-color: #8491A3;     
+    --dark-text: #333333;      
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background-color: var(--header-bg);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar button {
+    background-color: var(--bg-color);
+    color: var(--dark-text);
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.navbar button:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+h1 {
+    color: var(--text-color);
+    text-align: center;
+}
+
+.pizza-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 20px; 
+    padding: 20px 0;
+}
+
+.pizzaImg {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pizzaImg img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.pizzaImg h2 {
+    font-size: 20px;
+    margin: 5px 0;
+    color: var(--dark-text);
+}
+
+.pizzaImg p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.pizzaImg strong {
+    font-size: 18px;
+    color: var(--text-color);
+}

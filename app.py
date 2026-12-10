@@ -13,15 +13,13 @@ def conn():
 
 
 @app.route("/")
-def hello_world():
+def meny():
     db = conn()
     cur = db.cursor(dictionary=True)
-    # write sql here
-    cur.execute("SELECT * FROM bruker;")
-
-    bruker = cur.fetchall ()
+    cur.execute("SELECT * FROM pizza")
+    pizza = cur.fetchall()
     db.close()
-    return render_template("index.html", bruker=bruker)
+    return render_template("meny.html", pizzaliste=pizza) 
 
 @app.route("/pizza")
 def index():
@@ -44,5 +42,5 @@ def bestilling():
 
 
 if __name__ == '__main__': 
-   #0000 for å tillate andre host til å koble til server
+   #0000 for å tillate andre host til å koble til
    app.run(host='0.0.0.0', debug=True, port=7878)

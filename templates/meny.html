@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Make sure this link is correct in your file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <button onclick="window.location.href='/'">Hjemmeside</button>
+        <button onclick="window.location.href='/orders'">Bestillinger</button>
+        <button onclick="window.location.href='/pizza'">Pizzer</button>
+    </div>
+    
+    <h1>Meny</h1>
+    
+    <!-- NEW: Container for the grid -->
+    <div class="pizza-container">
+        {% for pizza in pizzaliste %}
+        <div class="pizzaImg">
+            {% if pizza.bilde %}
+                <img src="{{ url_for('static', filename='images/' + pizza.bilde) }}" alt="{{ pizza.navn }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='images/placeholder.jpg') }}" alt="Ingen bilde">
+            {% endif %}
+            
+            <h2>{{ pizza.navn }}</h2>
+            <p>{{ pizza.beskrivelse }}</p>
+            <strong>{{ pizza.pris }} kr</strong>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
